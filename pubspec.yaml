@@ -1,5 +1,5 @@
 name: surname_mobprog
-description: "A new Flutter project."
+description: "LinkUp social media application."
 publish_to: 'none'
 version: 0.1.0
 
@@ -20,12 +20,4 @@ dev_dependencies:
 
 # important!
 flutter:
-  fonts:
-    - family: Klavika
-      fonts:
-        - asset: assets/fonts/Klavika-Regular.ttf
-          weight: 700
-    - family: Frutiger
-      fonts:
-        - asset: assets/fonts/FrutigerLTStd-Roman.ttf
   uses-material-design: true

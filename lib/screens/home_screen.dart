@@ -2,6 +2,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:surname_mobprog/constants.dart';
 import 'package:surname_mobprog/screens/newsfeed_screen.dart';
+import 'package:surname_mobprog/screens/notifications_screen.dart';
+import 'package:surname_mobprog/screens/profile_screen.dart';
 import 'package:surname_mobprog/widgets/custom_text.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -26,19 +28,28 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        shadowColor: fbTextColorWhite,
+        backgroundColor: Colors.white,
+        foregroundColor: linkUpPrimary,
+        shadowColor: linkUpLight,
         elevation: 2,
         title: CustomText(
-          text: 'Facebook',
+          text: _selectedIndex == 0
+              ? 'LinkUp'
+              : _selectedIndex == 1
+              ? 'Notifications'
+              : 'Profile',
           fontSize: ScreenUtil().setSp(25),
-          color: fbPrimary,
-          fontFamily: 'Klavika',
+          color: linkUpPrimary,
           fontWeight: FontWeight.w700,
         ), // CustomText
       ), // AppBar
       body: PageView(
         controller: _pageController,
-        children: const <Widget>[NewsfeedScreen()],
+        children: const <Widget>[
+          NewsfeedScreen(),
+          NotificationsScreen(),
+          ProfileScreen(),
+        ],
         onPageChanged: (page) {
           setState(() {
             _selectedIndex = page;
@@ -46,6 +57,7 @@ class _HomeScreenState extends State<HomeScreen> {
         },
       ), // PageView
       bottomNavigationBar: BottomNavigationBar(
+        backgroundColor: Colors.white,
         showUnselectedLabels: false,
         showSelectedLabels: false,
         onTap: _onTappedBar,
@@ -55,8 +67,10 @@ class _HomeScreenState extends State<HomeScreen> {
             icon: Icon(Icons.notifications),
             label: 'Notifications',
           ), // BottomNavigationBarItem
+          BottomNavigationBarItem(icon: Icon(Icons.person), label: 'Profile'),
         ],
-        selectedItemColor: fbPrimary,
+        selectedItemColor: linkUpPrimary,
+        unselectedItemColor: linkUpAccent,
         currentIndex: _selectedIndex,
       ), // BottomNavigationBar
     ); // Scaffold

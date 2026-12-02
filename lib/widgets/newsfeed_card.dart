@@ -194,7 +194,7 @@ class _LikeButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: fbPrimary,
+      color: linkUpPrimary,
       borderRadius: BorderRadius.circular(ScreenUtil().setSp(20)),
       child: InkWell(
         onTap: onPressed,
@@ -244,8 +244,8 @@ class _CommentButton extends StatelessWidget {
         style: TextStyle(fontSize: ScreenUtil().setSp(11)),
       ),
       style: OutlinedButton.styleFrom(
-        foregroundColor: fbDarkPrimary,
-        side: BorderSide(color: fbDarkPrimary.withValues(alpha: 0.35)),
+        foregroundColor: linkUpSecondary,
+        side: BorderSide(color: linkUpSecondary.withValues(alpha: 0.35)),
         padding: EdgeInsets.symmetric(
           horizontal: ScreenUtil().setWidth(8),
           vertical: ScreenUtil().setHeight(6),
@@ -276,7 +276,7 @@ class _ShareButton extends StatelessWidget {
             padding: EdgeInsets.all(ScreenUtil().setSp(10)),
             child: Icon(
               Icons.ios_share,
-              color: fbDarkPrimary,
+              color: linkUpSecondary,
               size: ScreenUtil().setSp(18),
             ),
           ),
