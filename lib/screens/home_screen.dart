@@ -37,7 +37,7 @@ class _HomeScreenState extends State<HomeScreen> {
               ? 'LinkUp'
               : _selectedIndex == 1
               ? 'Notifications'
-              : 'Profile',
+              : profileDisplayName,
           fontSize: ScreenUtil().setSp(25),
           color: linkUpPrimary,
           fontWeight: FontWeight.w700,

@@ -10,3 +10,6 @@ const Color linkUpPrimary = Color(0xFF6C63FF);
 const Color linkUpSecondary = Color(0xFF4338CA);
 const Color linkUpAccent = Color(0xFF22C55E);
 const Color linkUpLight = Color(0xFFEEF2FF);
+
+const String profileDisplayName = 'Jules Jimenez';
+const String profileUsername = '@juleslinkup';

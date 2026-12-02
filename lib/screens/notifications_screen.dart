@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:surname_mobprog/constants.dart';
+import 'package:surname_mobprog/widgets/custom_image.dart';
 import 'package:surname_mobprog/widgets/custom_text.dart';
 
 class NotificationsScreen extends StatelessWidget {
@@ -8,25 +9,33 @@ class NotificationsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    const senders = [
+      'Steve Rogers',
+      'Tony Stark',
+      'Natasha Romanoff',
+      'Bruce Banner',
+      'Peter Parker',
+      'Shuri',
+      'Sam Wilson',
+      'Carol Danvers',
+      'Bucky Barnes',
+      'Wanda Maximoff',
+    ];
     final notifications = List.generate(20, (index) {
-      final sender = [
-        'Steve Rogers',
-        'Tony Stark',
-        'Natasha Romanoff',
-        'Bruce Banner',
-        'Peter Parker',
-        'Shuri',
-        'Sam Wilson',
-        'Carol Danvers',
-        'Bucky Barnes',
-        'Wanda Maximoff',
-      ][index % 10];
+      final sender = senders[index % senders.length];
       final action = index % 3 == 0
           ? 'liked your post'
           : index % 3 == 1
           ? 'commented on your post'
           : 'started following you';
-      return (sender: sender, action: action, minutes: (index + 1) * 5);
+      return (
+        sender: sender,
+        action: action,
+        minutes: (index + 1) * 5,
+        avatarAsset: null,
+        avatarUrl:
+            'https://picsum.photos/seed/notification-avatar-${index + 1}/150/150',
+      );
     });
 
     return ListView.separated(
@@ -34,15 +43,26 @@ class NotificationsScreen extends StatelessWidget {
       separatorBuilder: (_, _) => const Divider(height: 1),
       itemBuilder: (context, index) {
         final notification = notifications[index];
+        final avatarSize = ScreenUtil().setSp(44);
         return ListTile(
           contentPadding: EdgeInsets.symmetric(
             horizontal: ScreenUtil().setWidth(16),
             vertical: ScreenUtil().setHeight(6),
           ),
           leading: CircleAvatar(
-            radius: ScreenUtil().setSp(22),
+            radius: avatarSize / 2,
             backgroundColor: linkUpLight,
-            child: Icon(Icons.person, color: linkUpPrimary),
+            child: ClipOval(
+              child: SizedBox(
+                width: avatarSize,
+                height: avatarSize,
+                child: CustomImage(
+                  assetPath: notification.avatarAsset,
+                  imageUrl: notification.avatarUrl,
+                  placeholder: Icon(Icons.person, color: linkUpPrimary),
+                ),
+              ),
+            ),
           ),
           title: RichText(
             text: TextSpan(
