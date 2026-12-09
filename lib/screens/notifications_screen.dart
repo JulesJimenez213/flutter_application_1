@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:surname_mobprog/constants.dart';
+import 'package:surname_mobprog/screens/detail_screen.dart';
 import 'package:surname_mobprog/widgets/custom_image.dart';
 import 'package:surname_mobprog/widgets/custom_text.dart';
 
@@ -45,6 +46,20 @@ class NotificationsScreen extends StatelessWidget {
         final notification = notifications[index];
         final avatarSize = ScreenUtil().setSp(44);
         return ListTile(
+          onTap: () {
+            Navigator.of(context).push(
+              MaterialPageRoute(
+                builder: (_) => DetailScreen(
+                  userName: notification.sender,
+                  postContent: notification.action,
+                  date: '${notification.minutes} minutes ago',
+                  numOfLikes: 0,
+                  profileImageUrl: notification.avatarUrl,
+                  imageUrl: null,
+                ),
+              ),
+            );
+          },
           contentPadding: EdgeInsets.symmetric(
             horizontal: ScreenUtil().setWidth(16),
             vertical: ScreenUtil().setHeight(6),

@@ -11,6 +11,7 @@ class CustomInfo extends StatelessWidget {
     required this.description,
     this.avatarAsset,
     this.avatarImage,
+    this.icon = const Icon(Icons.person),
   });
 
   final String name;
@@ -18,6 +19,7 @@ class CustomInfo extends StatelessWidget {
   final String description;
   final String? avatarAsset;
   final String? avatarImage;
+  final Icon icon;
 
   @override
   Widget build(BuildContext context) {
@@ -36,17 +38,21 @@ class CustomInfo extends StatelessWidget {
             CircleAvatar(
               radius: avatarSize / 2,
               backgroundColor: linkUpLight,
-              child: ClipOval(
-                child: SizedBox(
-                  width: avatarSize,
-                  height: avatarSize,
-                  child: CustomImage(
-                    assetPath: avatarAsset,
-                    imageUrl: avatarImage,
-                    placeholder: Icon(Icons.person, color: linkUpPrimary),
-                  ),
-                ),
-              ),
+              child:
+                  (avatarImage?.trim().isNotEmpty ?? false) ||
+                      (avatarAsset?.trim().isNotEmpty ?? false)
+                  ? ClipOval(
+                      child: SizedBox(
+                        width: avatarSize,
+                        height: avatarSize,
+                        child: CustomImage(
+                          assetPath: avatarAsset,
+                          imageUrl: avatarImage,
+                          placeholder: icon,
+                        ),
+                      ),
+                    )
+                  : icon,
             ),
             SizedBox(width: ScreenUtil().setWidth(10)),
             Expanded(

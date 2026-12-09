@@ -1,6 +1,7 @@
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:surname_mobprog/constants.dart';
+import 'package:surname_mobprog/screens/detail_screen.dart';
 import 'package:surname_mobprog/widgets/custom_image.dart';
 import 'package:surname_mobprog/widgets/custom_text.dart';
 
@@ -55,108 +56,125 @@ class PostCard extends StatelessWidget {
 
     return Card(
       margin: EdgeInsets.all(spacing),
-      child: Padding(
-        padding: EdgeInsets.all(spacing),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              children: [
-                _avatar(ScreenUtil().setSp(38)),
-                SizedBox(width: ScreenUtil().setWidth(10)),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      CustomText(
-                        text: userName,
-                        fontSize: ScreenUtil().setSp(15),
-                        color: Colors.black,
-                        fontWeight: FontWeight.bold,
-                      ),
-                      Row(
-                        children: [
-                          CustomText(
-                            text: date,
-                            fontSize: ScreenUtil().setSp(12),
-                            color: Colors.grey,
-                          ),
-                          SizedBox(width: ScreenUtil().setWidth(3)),
-                          Icon(
-                            Icons.public,
-                            color: Colors.grey,
-                            size: iconSize,
-                          ),
-                        ],
-                      ),
-                    ],
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: () {
+          Navigator.of(context).push(
+            MaterialPageRoute(
+              builder: (_) => DetailScreen(
+                userName: userName,
+                postContent: postContent,
+                date: date,
+                numOfLikes: numOfLikes,
+                imageUrl: postImageUrl ?? postImageAsset,
+                profileImageUrl: avatarImage ?? avatarAsset,
+              ),
+            ),
+          );
+        },
+        child: Padding(
+          padding: EdgeInsets.all(spacing),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  _avatar(ScreenUtil().setSp(38)),
+                  SizedBox(width: ScreenUtil().setWidth(10)),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        CustomText(
+                          text: userName,
+                          fontSize: ScreenUtil().setSp(15),
+                          color: Colors.black,
+                          fontWeight: FontWeight.bold,
+                        ),
+                        Row(
+                          children: [
+                            CustomText(
+                              text: date,
+                              fontSize: ScreenUtil().setSp(12),
+                              color: Colors.grey,
+                            ),
+                            SizedBox(width: ScreenUtil().setWidth(3)),
+                            Icon(
+                              Icons.public,
+                              color: Colors.grey,
+                              size: iconSize,
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
                   ),
-                ),
-                const Icon(Icons.more_horiz),
-              ],
-            ),
-            SizedBox(height: ScreenUtil().setHeight(8)),
-            CustomText(
-              text: postContent,
-              fontSize: ScreenUtil().setSp(12),
-              color: Colors.black,
-            ),
-            if (_hasPostImage) ...[
+                  const Icon(Icons.more_horiz),
+                ],
+              ),
               SizedBox(height: ScreenUtil().setHeight(8)),
-              ClipRRect(
-                borderRadius: BorderRadius.circular(ScreenUtil().setSp(8)),
-                child: AspectRatio(
-                  aspectRatio: 16 / 9,
-                  child: CustomImage(
-                    assetPath: postImageAsset,
-                    imageUrl: postImageUrl,
+              CustomText(
+                text: postContent,
+                fontSize: ScreenUtil().setSp(12),
+                color: Colors.black,
+              ),
+              if (_hasPostImage) ...[
+                SizedBox(height: ScreenUtil().setHeight(8)),
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(ScreenUtil().setSp(8)),
+                  child: AspectRatio(
+                    aspectRatio: 16 / 9,
+                    child: CustomImage(
+                      assetPath: postImageAsset,
+                      imageUrl: postImageUrl,
+                    ),
                   ),
                 ),
+              ],
+              Row(
+                children: [
+                  _LikeButton(numOfLikes: numOfLikes),
+                  const Spacer(),
+                  const _CommentButton(),
+                  const Spacer(),
+                  const _ShareButton(),
+                ],
+              ),
+              Row(
+                children: [
+                  _avatar(ScreenUtil().setSp(24)),
+                  SizedBox(width: ScreenUtil().setWidth(10)),
+                  Expanded(
+                    child: Container(
+                      alignment: Alignment.centerLeft,
+                      height: ScreenUtil().setHeight(30),
+                      padding: EdgeInsets.symmetric(
+                        horizontal: ScreenUtil().setWidth(10),
+                      ),
+                      decoration: BoxDecoration(
+                        color: Colors.grey[200],
+                        borderRadius: BorderRadius.circular(
+                          ScreenUtil().setSp(10),
+                        ),
+                      ),
+                      child: CustomText(
+                        text: 'Write a comment...',
+                        fontSize: ScreenUtil().setSp(11),
+                        color: Colors.grey,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+              SizedBox(height: ScreenUtil().setHeight(10)),
+              CustomText(
+                text: 'View all comments',
+                fontSize: ScreenUtil().setSp(12),
+                fontWeight: FontWeight.bold,
+                color: Colors.black,
               ),
             ],
-            Row(
-              children: [
-                _LikeButton(numOfLikes: numOfLikes),
-                const Spacer(),
-                const _CommentButton(),
-                const Spacer(),
-                const _ShareButton(),
-              ],
-            ),
-            Row(
-              children: [
-                _avatar(ScreenUtil().setSp(24)),
-                SizedBox(width: ScreenUtil().setWidth(10)),
-                Expanded(
-                  child: Container(
-                    alignment: Alignment.centerLeft,
-                    height: ScreenUtil().setHeight(30),
-                    padding: EdgeInsets.symmetric(
-                      horizontal: ScreenUtil().setWidth(10),
-                    ),
-                    decoration: BoxDecoration(
-                      color: Colors.grey[200],
-                      borderRadius: BorderRadius.circular(
-                        ScreenUtil().setSp(10),
-                      ),
-                    ),
-                    child: CustomText(
-                      text: 'Write a comment...',
-                      fontSize: ScreenUtil().setSp(11),
-                      color: Colors.grey,
-                    ),
-                  ),
-                ),
-              ],
-            ),
-            SizedBox(height: ScreenUtil().setHeight(10)),
-            CustomText(
-              text: 'View all comments',
-              fontSize: ScreenUtil().setSp(12),
-              fontWeight: FontWeight.bold,
-              color: Colors.black,
-            ),
-          ],
+          ),
         ),
       ),
     );
